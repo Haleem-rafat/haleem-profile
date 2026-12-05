@@ -205,5 +205,10 @@
   "Part-time &amp; freelance": "دوام جزئي وعمل حر",
   "Next.js 13 → 15, React 19, Ant Design 6": "Next.js 13 → 15, React 19, Ant Design 6",
   "Sanity CMS, Playwright, Atomic Design": "Sanity CMS, Playwright, Atomic Design",
-  "shadcn/ui": "shadcn/ui"
+  "shadcn/ui": "shadcn/ui",
+  "Full apps, on my own": "تطبيقات كاملة بمفردي",
+  "Whole apps, built on my own.": "تطبيقات كاملة، بنيتها بمفردي.",
+  "Zabnh landing page and admin dashboard": "صفحة هبوط Zabnh ولوحة التحكم",
+  "Ezaha, Allatre": "Ezaha وAllatre",
+  "Fundr, React Query, i18n": "Fundr وReact Query وi18n"
 }
