@@ -81,6 +81,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
+    .hero, .story, .section { overflow-x: clip; }
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -269,6 +270,30 @@
     .chapter h3 { font-size: clamp(36px, 4.4vw, 64px); margin: 14px 0 16px; }
     .chapter p { color: var(--muted); max-width: 560px; }
     .chapter p a { color: var(--text); border-bottom: 1px solid rgba(var(--accent-rgb), 0.5); }
+    /* Flip cards: project on the front, tech and business value on the back */
+    .flips { overflow-x: clip; overflow-clip-margin: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 28px; perspective: 1200px; }
+    .flip { position: relative; min-height: 200px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .flip-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(.2,.8,.2,1); }
+    .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), rgba(255,255,255,0.015) 55%);
+    }
+    .flip:hover .flip-front, .flip:focus-visible .flip-front { border-color: rgba(var(--accent-rgb), 0.55); }
+    .flip:focus-visible { outline: none; }
+    .flip:focus-visible .flip-face { box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.6); }
+    .flip-back { transform: rotateY(180deg); border-color: rgba(var(--accent-rgb), 0.45); background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(7,10,9,0.9) 70%); }
+    .flip-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+    .flip-name { font-size: 30px; line-height: 0.95; color: var(--text); }
+    .flip-what { color: var(--muted); font-size: 14px; }
+    .flip-hint { margin-top: auto; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+    .flip-hint i { font-style: normal; display: inline-block; color: var(--accent); transition: transform 0.6s; }
+    .flip:hover .flip-hint i { transform: rotate(180deg); }
+    .flip-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .flip-tags span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+    .flip-biz { color: var(--text); font-size: 13.5px; line-height: 1.45; }
+    .reduced .flip-inner { transition: none; }
     .chapter-shot {
       margin-top: 28px; max-width: 560px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
       background: var(--bg-2); position: relative;
@@ -619,13 +644,15 @@
           <div class="tag">#01 INTERN · SPIRITUDE · FIRST 3 MONTHS</div>
           <h3 class="display">Zabnh, my first project</h3>
           <p>I joined Spiritude as an intern in April 2022. Three months in, my first real project was <a href="https://zabnh.framecasts.com" target="_blank" rel="noopener">Zabnh</a>, a Saudi booking app for chalets, rest houses and camps. I built its landing page in Arabic and English, and learned how a real team ships.</p>
+          <div class="flips"><button class="flip" type="button" aria-pressed="false" aria-label="Zabnh landing page: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Zabnh landing page</span><span class="flip-what">Marketing site for a Saudi booking app</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>React</span><span>Tailwind</span><span>Arabic + English</span><span>Responsive</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">The first thing guests see. It sends them to the App Store and Google Play to book.</span></span></span></button></div>
           <figure class="chapter-shot"><img src="images/work/zabnh-landing.webp" alt="Zabnh landing page" loading="lazy" /><figcaption>Zabnh · landing page</figcaption></figure>
         </article>
 
         <article class="chapter" data-num="02" data-step="junior">
           <div class="tag">#02 JUNIOR · SPIRITUDE · 2022 – 2023</div>
-          <h3 class="display">The whole Zabnh admin</h3>
-          <p>As a junior front-end engineer I designed and built the Zabnh admin dashboard on my own: host and listing approvals, cities and categories, wallets and settlements, chat with hosts. Then came Fundr, a GCC fundraising platform with a drag-and-drop Kanban and large dynamic forms.</p>
+          <h3 class="display">Whole dashboards, on my own</h3>
+          <p>As a junior front-end engineer I designed and built the Zabnh admin dashboard on my own: host and listing approvals, cities and categories, wallets and settlements, chat with hosts. My second project was Ezaha, the dashboard container companies use to run their rentals. Then came Fundr, a GCC fundraising platform with a drag-and-drop Kanban and large dynamic forms.</p>
+          <div class="flips"><button class="flip" type="button" aria-pressed="false" aria-label="Zabnh admin: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Zabnh admin</span><span class="flip-what">The dashboard that runs the app</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>React</span><span>Tailwind</span><span>Semantic UI</span><span>Formik + Yup</span><span>axios</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">The team approves hosts and listings, pays hosts out and answers them in chat, with no developer in the loop.</span></span></span></button><button class="flip" type="button" aria-pressed="false" aria-label="Ezaha: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Ezaha</span><span class="flip-what">Provider dashboard for container rentals</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>React</span><span>Tailwind</span><span>Formik + Yup</span><span>RTL</span><span>Dark mode</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">Container companies send price offers, run deliveries and pickups and follow their payouts in one place.</span></span></span></button><button class="flip" type="button" aria-pressed="false" aria-label="Fundr: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Fundr</span><span class="flip-what">GCC fundraising platform</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>React</span><span>React Hook Form</span><span>Yup</span><span>dnd kit</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">Founders track every investor on a drag-and-drop Kanban and fill long applications without losing their work.</span></span></span></button></div>
           <figure class="chapter-shot"><img src="images/work/zabnh-admin.webp" alt="Zabnh admin dashboard overview" loading="lazy" /><figcaption>Zabnh · admin dashboard</figcaption></figure>
         </article>
 
@@ -633,6 +660,7 @@
           <div class="tag">#03 MID-LEVEL · SPIRITUDE · 2023 – 2024</div>
           <h3 class="display">Owning features end to end</h3>
           <p>In my last year at Spiritude I moved up to mid-level. I built Allatre, a bidding platform with Firebase sign-in, live Socket.IO chat and Stripe payments, moved our data fetching to React Query and SWR to cut re-renders, and added multi-language support with i18next.</p>
+          <div class="flips"><button class="flip" type="button" aria-pressed="false" aria-label="Allatre: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Allatre</span><span class="flip-what">E-commerce bidding platform</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>React</span><span>Firebase Auth</span><span>Socket.IO</span><span>Stripe</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">People sign in, bid live, chat with sellers and pay by card, all in one flow.</span></span></span></button><button class="flip" type="button" aria-pressed="false" aria-label="Faster data layer: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Faster data layer</span><span class="flip-what">Across the company apps</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>React Query</span><span>SWR</span><span>Caching</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">Moving off useEffect fetching cut re-renders and repeat calls, so screens load faster.</span></span></span></button><button class="flip" type="button" aria-pressed="false" aria-label="Arabic + English: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Arabic + English</span><span class="flip-what">Multi-language support</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>i18next</span><span>RTL layouts</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">The same app ships to GCC clients in both languages without a second codebase.</span></span></span></button></div>
           <figure class="chapter-shot"><img src="images/work/desk-coding.webp" alt="Haleem coding at his desk" loading="lazy" /><figcaption>Heads down</figcaption></figure>
         </article>
 
@@ -640,6 +668,7 @@
           <div class="tag">#04 SENIOR · AXIS PAY · OCT 2024 – NOW</div>
           <h3 class="display">Leading the front end</h3>
           <p>At <a href="https://www.axisapp.com/" target="_blank" rel="noopener">Axis Pay</a> I lead front-end development and mentor the team through code reviews. I moved the site from Next.js 13 to 15, planned the React 19 and Ant Design 6 upgrades, and added Sanity CMS and Playwright tests.</p>
+          <div class="flips"><button class="flip" type="button" aria-pressed="false" aria-label="Axis Pay website: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Axis Pay website</span><span class="flip-what">Next.js 13 to 15 migration</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>Next.js 15</span><span>React 19</span><span>Ant Design 6</span><span>TypeScript</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">A faster, up-to-date site for a payments company, and a clear upgrade path for the team.</span></span></span></button><button class="flip" type="button" aria-pressed="false" aria-label="Sanity CMS: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Sanity CMS</span><span class="flip-what">Content without a developer</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>Sanity</span><span>Next.js</span><span>Atomic Design</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">Marketing changes pages and copy on its own, so releases are not blocked on engineering.</span></span></span></button><button class="flip" type="button" aria-pressed="false" aria-label="Quality bar: show tech and business"><span class="flip-inner"><span class="flip-face flip-front"><span class="flip-kicker">Project</span><span class="flip-name display">Quality bar</span><span class="flip-what">Tests, reviews and mentoring</span><span class="flip-hint">Click to flip <i>↻</i></span></span><span class="flip-face flip-back"><span class="flip-kicker">Tech</span><span class="flip-tags"><span>Playwright</span><span>Code reviews</span><span>Docs</span></span><span class="flip-kicker">For the business</span><span class="flip-biz">Fewer regressions and a team that ships the same way every time.</span></span></span></button></div>
           <figure class="chapter-shot"><img src="images/work/axis.webp" alt="Axis Pay website" loading="lazy" /><figcaption>Axis Pay · website</figcaption></figure>
         </article>
 
@@ -938,6 +967,12 @@
       /* --------------------------------------------------------------
          Reduced motion or libraries missing: static page
       -------------------------------------------------------------- */
+      /* Flip cards in the story: click (or Enter/Space) to see the tech and the business side */
+      $$('.flip').forEach(f => f.addEventListener('click', () => {
+        const on = f.classList.toggle('is-flipped');
+        f.setAttribute('aria-pressed', on);
+      }));
+
       if (reduced || !hasGsap) {
         html.classList.add('reduced', 'loaded');
         $$('.chapter').forEach(c => c.classList.add('is-active'));
