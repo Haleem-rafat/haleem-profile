@@ -308,44 +308,6 @@
       .company-steps li { grid-template-columns: 1fr; gap: 2px; }
     }
 
-    /* Hold-to-translate card */
-    .think { padding-top: 0; border-top: 0; }
-    .card {
-      max-width: 1100px; margin: 0 auto;
-      border: 1px solid var(--line); border-radius: 28px;
-      background: linear-gradient(160deg, var(--bg-2), var(--bg));
-      padding: clamp(28px, 5vw, 64px);
-      position: relative; overflow: hidden;
-    }
-    .card::before { content: ""; position: absolute; right: -20%; top: -40%; width: 60%; aspect-ratio: 1; background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 60%); pointer-events: none; }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
-    .card-q { font-size: clamp(32px, 4.4vw, 64px); max-width: 640px; margin-top: 18px; }
-    .hold {
-      display: flex; align-items: center; gap: 16px;
-      background: none; border: 0; color: var(--text); cursor: pointer;
-      font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-      user-select: none; -webkit-user-select: none; touch-action: none;
-    }
-    .hold svg { width: 64px; height: 64px; transform: rotate(-90deg); }
-    .hold circle { fill: none; stroke-width: 1.5; }
-    .hold .ring-bg { stroke: var(--line); }
-    .hold .ring { stroke: var(--accent); stroke-dasharray: 176; stroke-dashoffset: 176; }
-    .hold:focus-visible { outline: 1px dashed var(--accent); outline-offset: 6px; border-radius: 8px; }
-    .breakdown { list-style: none; margin-top: 40px; border-top: 1px solid var(--line); }
-    .breakdown li {
-      display: grid; grid-template-columns: 180px 1fr; gap: 24px;
-      padding: 18px 0; border-bottom: 1px solid var(--line);
-      opacity: 0.08; filter: blur(6px);
-      transition: opacity 0.5s, filter 0.5s;
-    }
-    .card.revealed .breakdown li { opacity: 1; filter: blur(0); }
-    .card.revealed .breakdown li:nth-child(2) { transition-delay: 0.08s; }
-    .card.revealed .breakdown li:nth-child(3) { transition-delay: 0.16s; }
-    .card.revealed .breakdown li:nth-child(4) { transition-delay: 0.24s; }
-    .card.revealed .breakdown li:nth-child(5) { transition-delay: 0.32s; }
-    .breakdown b { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: 0.2em; color: var(--accent); padding-top: 4px; }
-    .breakdown span { color: var(--muted); }
-    .breakdown span strong { color: var(--text); font-weight: 500; }
 
     /* What I do (pinned, photo background) */
     .services { height: 100vh; height: 100svh; overflow: hidden; border-top: 1px solid var(--line); }
@@ -475,7 +437,6 @@
       .hero-counter .track { height: 70px; }
       .story { grid-template-columns: 1fr; }
       .story-left, .story-divider { display: none; }
-      .breakdown li { grid-template-columns: 1fr; gap: 6px; }
       .principles-list li { grid-template-columns: 1fr; gap: 8px; }
       .projects-grid { grid-template-columns: 1fr; }
       .services-bg::after { background: linear-gradient(to top, var(--bg) 25%, rgba(7,10,9,0.75) 55%, rgba(7,10,9,0.25)); }
@@ -534,9 +495,6 @@
       .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     }
 
-    /* Hold card: rows light up one by one while the ring fills */
-    .breakdown li.on { opacity: 1; filter: blur(0); }
-    .card.revealed .hold-label { color: var(--accent); }
 
     /* Project cards: 3D tilt with a cursor spotlight */
     .projects-grid { perspective: 1400px; }
@@ -727,29 +685,6 @@
       </div>
     </section>
 
-    <!-- ============ HOLD TO TRANSLATE ============ -->
-    <section class="section think" aria-labelledby="think-q">
-      <div class="card" id="think-card">
-        <div class="card-head">
-          <div>
-            <span class="label">How I think</span>
-            <h2 class="card-q display" id="think-q">The Zabnh demo had no backend.</h2>
-          </div>
-          <button class="hold" id="hold-btn" type="button" aria-describedby="hold-hint">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-bg" cx="32" cy="32" r="28" /><circle class="ring" cx="32" cy="32" r="28" /></svg>
-            <span id="hold-hint"><span class="hold-label">Hold to translate</span><br /><small style="color:var(--dim)">or press Space</small></span>
-          </button>
-        </div>
-        <ul class="breakdown" aria-live="polite">
-          <li><b>PROBLEM</b><span>The real API was gone, so the live demo of my first project showed nothing but empty tables.</span></li>
-          <li><b>QUESTION</b><span>What does the UI actually need? <strong>Not a server. Data in the same shape.</strong></span></li>
-          <li><b>DECISION</b><span>Answer every request from an axios adapter instead of rewriting the pages.</span></li>
-          <li><b>BUILD</b><span>Mock responses shaped exactly like the backend, same <strong>content-range</strong> headers, seeded so every load matches.</span></li>
-          <li><b>RESULT</b><span>Every page works live with zero backend, and one env flag points it back at a real server.</span></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- ============ WHAT I DO (pinned) ============ -->
     <section class="services" id="what-i-do">
       <div class="services-bg" aria-hidden="true">
@@ -814,7 +749,7 @@
         <div class="work-group-head">
           <span class="num">01</span>
           <h3 class="display">Company work</h3>
-          <p>Client and product work at Spiritude and Axis Pay.</p>
+          <p>Client and product work at Spiritude, Axis Pay and for clients.</p>
         </div>
         <div class="projects-grid">
         <a class="project" href="https://zabnh.framecasts.com" target="_blank" rel="noopener">
@@ -830,6 +765,13 @@
           <h3 class="display">Ezaha</h3>
           <p>Provider dashboard for a Saudi waste-container rental app: the fleet, incoming requests, price offers, deliveries, pickups and payouts. Arabic and English with dark mode.</p>
           <div class="tags"><span>React</span><span>Tailwind</span><span>RTL</span><span>Mock API</span></div>
+        </a>
+        <a class="project" href="https://zap.framecasts.com" target="_blank" rel="noopener">
+          <div class="project-thumb"><img src="images/work/zap.webp" alt="ZAP supplies dashboard with revenue chart and order volume" loading="lazy" /><video src="videos/zap.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="live">Live preview</span></div>
+          <div class="meta"><span>Client · Platform</span><span class="arrow">↗</span></div>
+          <h3 class="display">ZAP</h3>
+          <p>Landing page and admin dashboard for a UAE medical-aesthetics platform: clinics, doctors, products, orders and offers, with revenue and stock reports.</p>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Redux Toolkit</span><span>Radix UI</span></div>
         </a>
         <a class="project" href="https://www.axisapp.com/" target="_blank" rel="noopener">
           <div class="project-thumb"><img src="images/work/axis.webp" alt="Axis Pay website" loading="lazy" /><video src="videos/axis.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="live">Live preview</span></div>
@@ -975,60 +917,6 @@
         walk(el);
         return $$('.l', el);
       }
-
-      /* --------------------------------------------------------------
-         Hold to translate: rows light up one by one as the ring fills.
-         Once full it stays translated.
-      -------------------------------------------------------------- */
-      (function holdCard() {
-        const card = $('#think-card'), btn = $('#hold-btn'), ring = $('.ring', btn);
-        const label = $('.hold-label', btn), rows = $$('.breakdown li', card);
-        const CIRC = 176, FILL = 1.4, DRAIN = 1.0;
-        let p = 0, holding = false, done = false, raf = 0, last = 0;
-
-        function render() {
-          ring.style.strokeDashoffset = CIRC * (1 - p);
-          const on = done ? rows.length : Math.floor(p * rows.length + 0.001);
-          rows.forEach((r, i) => r.classList.toggle('on', i < on));
-        }
-        function finish() {
-          p = 1; done = true; holding = false;
-          card.classList.add('revealed'); label.textContent = 'Translated'; render();
-        }
-        function tick(now) {
-          const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
-          p = clamp(p + (holding ? dt / FILL : -dt / DRAIN), 0, 1);
-          if (p >= 1 && !done) finish();
-          render();
-          if (!done && (holding || p > 0)) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
-        }
-        const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-        const down = e => {
-          if (done) return;
-          if (e.button !== undefined && e.button !== 0) return;
-          holding = true;
-          if (e.pointerId !== undefined) btn.setPointerCapture(e.pointerId);
-          go();
-        };
-        const up = () => { holding = false; go(); };
-        btn.addEventListener('pointerdown', down);
-        btn.addEventListener('pointerup', up);
-        btn.addEventListener('pointercancel', up);
-        btn.addEventListener('lostpointercapture', up);
-        btn.addEventListener('contextmenu', e => e.preventDefault());
-
-        // Space works anywhere while the card is on screen
-        let visible = false;
-        new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(card);
-        addEventListener('keydown', e => {
-          if ((e.code !== 'Space' && !(e.key === 'Enter' && document.activeElement === btn)) || e.repeat) return;
-          if (!visible && document.activeElement !== btn) return;
-          e.preventDefault(); down({});
-        });
-        addEventListener('keyup', e => { if (e.code === 'Space' || e.key === 'Enter') up(); });
-
-        if (reduced) finish();
-      })();
 
       /* --------------------------------------------------------------
          Stats count up when they come into view
@@ -1255,7 +1143,7 @@
 
       /* Paragraphs fade up, labels draw their line */
       $$('.company').forEach((c, i) => gsap.from(c, { y: 50, opacity: 0, duration: 1.2, delay: i * 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.company-grid', start: 'top 85%' } }));
-      $$('.chapter p, .principles-list p, .project p, .breakdown, .stat p').forEach(el => {
+      $$('.chapter p, .principles-list p, .project p, .stat p').forEach(el => {
         gsap.from(el, { y: 20, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
       });
       $$('.label').forEach(el => {
