@@ -274,9 +274,12 @@
     .services { height: 100vh; height: 100svh; overflow: hidden; border-top: 1px solid var(--line); }
     .services-bg { position: absolute; inset: 0; }
     .services-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; filter: grayscale(0.35) contrast(1.05); }
+    .services-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+    .has-desk .services-canvas { display: block; }
+    .has-desk .services-bg img { display: none; }
     .services-bg::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, var(--bg) 0%, rgba(7,10,9,0.94) 38%, rgba(7,10,9,0.55) 70%, rgba(7,10,9,0.35) 100%),
+      background: linear-gradient(90deg, var(--bg) 0%, rgba(7,10,9,0.9) 26%, rgba(7,10,9,0.5) 50%, rgba(7,10,9,0.15) 100%),
                   linear-gradient(to top, var(--bg), transparent 30%);
     }
     .services-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad); max-width: 900px; }
@@ -343,7 +346,7 @@
       .header { grid-template-columns: 1fr auto; }
       .hero-name { font-size: 25vw; justify-content: flex-start; padding-top: 22vh; }
       .hero-portrait { height: 74svh; }
-      .hero-canvas { height: 74svh; width: calc(74svh * 488 / 1214); }
+      .hero-canvas { --h: 74svh; }
       .hero-bottom { grid-template-columns: 1fr; text-align: left; bottom: 22px; }
       .hero-roles, .scroll-cue { display: none; }
       .hero-tagline { font-size: 14px; max-width: 240px; }
@@ -357,7 +360,8 @@
       .breakdown li { grid-template-columns: 1fr; gap: 6px; }
       .principles-list li { grid-template-columns: 1fr; gap: 8px; }
       .projects-grid { grid-template-columns: 1fr; }
-      .services-bg::after { background: linear-gradient(to top, var(--bg) 20%, rgba(7,10,9,0.86) 60%, rgba(7,10,9,0.7)); }
+      .services-bg::after { background: linear-gradient(to top, var(--bg) 25%, rgba(7,10,9,0.75) 55%, rgba(7,10,9,0.25)); }
+      .services-inner { justify-content: flex-end; padding-bottom: 12svh; }
     }
 
     /* ---------- Reduced motion: static, readable states ---------- */
@@ -401,7 +405,8 @@
     /* Optional turn-around frames draw here; the PNG stays as the fallback */
     .hero-canvas {
       position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto;
-      height: 92svh; width: calc(92svh * 488 / 1214);
+      --h: 92svh;
+      height: var(--h); width: calc(var(--h) * var(--ar, 0.5));
       filter: drop-shadow(0 0 30px rgba(var(--accent-rgb), 0.22));
       display: none;
     }
@@ -477,7 +482,7 @@
       </h1>
 
       <!-- Portrait cut-out: images/portrait.png (transparent PNG).
-           If frames/orbit/001.webp ... exist (see ORBIT in the script),
+           If frames/hero/001.webp ... exist (see HERO in the script),
            they play on the canvas instead as a scroll-driven turn-around. -->
       <div class="hero-portrait-wrap">
         <img class="hero-portrait" src="images/portrait.png" alt="Haleem Rafat in a dark green three-piece suit" fetchpriority="high" />
@@ -594,6 +599,8 @@
       <div class="services-bg" aria-hidden="true">
         <!-- Wide photo of me: images/working.jpg -->
         <img src="images/working.jpg" alt="" loading="lazy" />
+        <!-- frames/desk/*.webp play here when DESK.count > 0 -->
+        <canvas class="services-canvas"></canvas>
       </div>
       <div class="services-inner">
         <span class="label">What I do</span>
@@ -729,11 +736,13 @@
       $('#year').textContent = new Date().getFullYear();
 
       /* --------------------------------------------------------------
-         Turn-around frames (optional).
-         Export a video of you turning as frames/orbit/001.webp, 002.webp ...
-         and set count to how many there are. 0 = use the still portrait.
+         Scroll-driven video frames.
+         HERO: cut-out frames (transparent webp) of me in the hero.
+         DESK: full-bleed frames behind "What I do".
+         Set a count to 0 to fall back to the still images.
       -------------------------------------------------------------- */
-      const ORBIT = { dir: 'frames/orbit/', count: 120, ext: 'webp' };
+      const HERO = { dir: 'frames/hero/', count: 141, ext: 'webp' };
+      const DESK = { dir: 'frames/desk/', count: 121, ext: 'webp' };
 
       /* --------------------------------------------------------------
          Split text into letter spans (kept readable for screen readers)
@@ -842,58 +851,75 @@
       gsap.registerPlugin(ScrollTrigger);
 
       /* --------------------------------------------------------------
-         Frame sequence player for the hero turn-around.
-         Loads coarse frames first (every 8th, 4th, 2nd, then all) so
-         any scroll position has a close frame early.
+         Frame sequence player (used by the hero and "What I do").
+         Loads coarse frames first (every 8th, 4th, 2nd, then all) so any
+         scroll position has a close frame early, and only redraws when
+         the frame changes.
+           fit 'contain' + bottom-aligned for the cut-out hero,
+           fit 'cover' for the full-bleed desk shot.
       -------------------------------------------------------------- */
-      const canvas = $('.hero-canvas');
-      const seq = { imgs: [], ready: new Set(), frame: -1 };
-      function drawFrame(progress) {
-        if (!ORBIT.count) return;
-        // The clip turns him from the front to his side; play it forward
-        // for the first half of the scroll and back for the second, so he
-        // ends facing the camera again.
-        const t = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
-        const want = Math.round(t * (ORBIT.count - 1));
-        let i = want;
-        for (let d = 0; d < ORBIT.count && !seq.ready.has(i); d++) {
-          i = seq.ready.has(want - d) ? want - d : want + d;
+      class FrameSeq {
+        constructor(canvas, cfg) {
+          this.c = canvas; this.cfg = cfg; this.imgs = []; this.ready = new Set(); this.frame = -1; this.p = 0;
+          this.ctx = canvas.getContext('2d');
+          new ResizeObserver(() => { this.frame = -1; this.draw(this.p); }).observe(canvas);
         }
-        if (!seq.ready.has(i) || i === seq.frame) return;
-        seq.frame = i;
-        const img = seq.imgs[i], ctx = canvas.getContext('2d');
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        const w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-        const s = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-        ctx.clearRect(0, 0, w, h);
-        ctx.drawImage(img, (w - img.naturalWidth * s) / 2, h - img.naturalHeight * s, img.naturalWidth * s, img.naturalHeight * s);
+        load(onProgress) {
+          const { count, dir, ext } = this.cfg;
+          const order = [], seen = new Set();
+          [8, 4, 2, 1].forEach(st => { for (let i = 0; i < count; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+          const firstPass = Math.ceil(count / 8);
+          let got = 0;
+          const tick = () => { if (got < firstPass && onProgress) onProgress(++got / firstPass); };
+          order.forEach(i => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = `${dir}${String(i + 1).padStart(3, '0')}.${ext}`;
+            img.onload = () => {
+              this.ready.add(i); this.imgs[i] = img;
+              if (i === 0 && this.cfg.onFirst) this.cfg.onFirst(img);
+              if (Math.abs(i - Math.round(this.p * (count - 1))) < 8) { this.frame = -1; this.draw(this.p); }
+              tick();
+            };
+            img.onerror = tick;
+          });
+        }
+        draw(p) {
+          this.p = clamp(p, 0, 1);
+          const N = this.cfg.count, want = Math.round(this.p * (N - 1));
+          let i = want;
+          for (let d = 0; d < N && !this.ready.has(i); d++) i = this.ready.has(want - d) ? want - d : want + d;
+          if (!this.ready.has(i) || i === this.frame) return;
+          this.frame = i;
+          const img = this.imgs[i], c = this.c, ctx = this.ctx;
+          const dpr = Math.min(devicePixelRatio || 1, 2);
+          const w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
+          if (!w || !h) return;
+          if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+          const iw = img.naturalWidth, ih = img.naturalHeight;
+          const s = this.cfg.fit === 'cover' ? Math.max(w / iw, h / ih) : Math.min(w / iw, h / ih);
+          const x = (w - iw * s) * (this.cfg.fx ?? 0.5);
+          const y = this.cfg.fit === 'cover' ? (h - ih * s) * (this.cfg.fy ?? 0.5) : h - ih * s;
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, x, y, iw * s, ih * s);
+        }
       }
+
+      const heroSeq = HERO.count ? new FrameSeq($('.hero-canvas'), { ...HERO, fit: 'contain',
+        onFirst: img => $('.hero-canvas').style.setProperty('--ar', img.naturalWidth / img.naturalHeight) }) : null;
+      const deskSeq = DESK.count ? new FrameSeq($('.services-canvas'), { ...DESK, fit: 'cover', fx: 0.42, fy: 0.3 }) : null;
+
       function loadFrames(onProgress) {
-        if (!ORBIT.count) {               // no frames: just wait for the portrait
+        if (deskSeq) { html.classList.add('has-desk'); setTimeout(() => deskSeq.load(), 1500); }
+        if (!heroSeq) {                   // no frames: just wait for the portrait
           const img = $('.hero-portrait');
           const done = () => onProgress(1);
           img.complete ? done() : (img.onload = img.onerror = done);
           return;
         }
         html.classList.add('has-frames');
-        const order = [], seen = new Set();
-        [8, 4, 2, 1].forEach(step => { for (let i = 0; i < ORBIT.count; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-        const firstPass = Math.ceil(ORBIT.count / 8);
-        let loaded = 0;
-        order.forEach(i => {
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = `${ORBIT.dir}${String(i + 1).padStart(3, '0')}.${ORBIT.ext}`;
-          img.onload = () => {
-            seq.ready.add(i); seq.imgs[i] = img;
-            if (i === 0) drawFrame(0);
-            if (loaded < firstPass) onProgress(++loaded / firstPass);
-          };
-          img.onerror = () => { if (loaded < firstPass) onProgress(++loaded / firstPass); };
-        });
+        heroSeq.load(onProgress);
       }
-
       /* --------------------------------------------------------------
          Loader: honest progress, then the curtain lifts and the intro runs
       -------------------------------------------------------------- */
@@ -958,7 +984,7 @@
         scrollTrigger: {
           trigger: '.hero', start: 'top top', end: '+=250%', pin: true, scrub: 1,
           onUpdate(self) {
-            drawFrame(self.progress);
+            if (heroSeq) heroSeq.draw(self.progress);
             const v = Math.round(self.progress * 100);
             count.textContent = String(v).padStart(3, '0');
           }
@@ -973,7 +999,7 @@
         .to('.hero-name', { opacity: 1, scale: 1, duration: 0.08, ease: 'power1.inOut' }, 0.9)
         .to('.hero-glow', { scale: 1, opacity: 1, duration: 0.08 }, 0.9);
 
-      if (!ORBIT.count) {
+      if (!heroSeq) {
         // No turn-around frames: a slow 3D sway with a push-in instead
         heroTl
           .to('.hero-portrait', { rotationY: -14, xPercent: isMobile ? 0 : -14, scale: 1.08, duration: 0.45, ease: 'sine.inOut' }, 0.05)
@@ -1057,8 +1083,10 @@
       -------------------------------------------------------------- */
       const services = $$('.service'), bars = $$('.service-bar b');
       const sTl = gsap.timeline({ defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.services', start: 'top top', end: '+=' + services.length * 90 + '%', pin: true, scrub: 1 } });
-      sTl.fromTo('.services-bg img', { scale: 1 }, { scale: 1.3, duration: 1 }, 0);
+        scrollTrigger: { trigger: '.services', start: 'top top', end: '+=' + services.length * 90 + '%', pin: true, scrub: 1,
+          onUpdate: self => { if (deskSeq) deskSeq.draw(self.progress); } } });
+      // The desk clip already pushes in; the still photo gets a CSS push-in instead
+      if (!deskSeq) sTl.fromTo('.services-bg img', { scale: 1 }, { scale: 1.3, duration: 1 }, 0);
       const sSlots = [[0, 0.34], [0.34, 0.67], [0.67, 1.01]];
       services.forEach((s, i) => {
         const [a, z] = sSlots[i];

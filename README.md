@@ -21,13 +21,14 @@ All three libraries load from a CDN. If they fail, or if the visitor has
 | --- | --- |
 | `images/portrait.png` | Hero cut-out, transparent background |
 | `images/working.jpg` | Background of the "What I do" section |
-| `frames/orbit/001-120.webp` | The turn in the hero, played by scroll |
+| `frames/hero/*.webp` | Me in the hero, cut out, played by scroll |
+| `frames/desk/*.webp` | Me coding, behind "What I do", played by scroll |
 
-The turn is a 10s image-to-video clip (Kling v2.6) made from the portrait.
-Only its first 6 seconds are used: 120 frames at 720px, background removed
-per frame and cropped to the same box. The page plays them forward for the
-first half of the hero and back for the second, so it ends facing front.
-Set `ORBIT.count` in the script to `0` to fall back to the still portrait.
+Both clips are 10s image-to-video shots (Kling v2.6). The hero one starts
+from the portrait; the desk one starts from a still made with Nano Banana 2
+from my photos. Hero frames have the background removed per frame and share
+one crop box. Set `HERO.count` or `DESK.count` in the script to `0` to fall
+back to the still images.
 
 To swap the portrait, export a transparent PNG with the person cropped tight
 and save it over `images/portrait.png`. Any height works; it's scaled to the
