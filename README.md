@@ -22,6 +22,7 @@ All three libraries load from a CDN. If they fail, or if the visitor has
 | `images/hero-poster.jpg` | First frame of the hero shot, shown while frames load |
 | `images/working.jpg` | Fallback for "What I do" if the desk frames are off |
 | `images/work/*.webp` | Screens of Zabnh, Axis Pay and my products, used in the story, the cards and the hover preview |
+| `videos/*.mp4` | Short screen recordings of the live sites, played in the project cards on hover |
 | `images/og.jpg` | 1200×630 share image for link previews |
 | `images/brand/` | HR monogram (`logo-mark.svg`) and the 180px touch icon |
 | `favicon.svg` | Same monogram, for the browser tab |
@@ -41,9 +42,8 @@ It's drawn with five strokes, so it stays sharp from the 16px tab icon up.
 ## Metadata
 
 Title, description, Open Graph and Twitter card tags point at `images/og.jpg`,
-and a JSON-LD `Person` block lists the job, company and profiles. The image
-URLs are relative for now; switch them to absolute once the domain is set,
-since some link-preview crawlers ignore relative ones.
+and a JSON-LD `Person` block lists the job, company and profiles. Image and
+canonical URLs are absolute and point at haleem.framecasts.com.
 
 ## Colours
 
@@ -61,8 +61,12 @@ Then open http://localhost:5174.
 
 ## Deploying
 
-It's a static site, so any static host works. On Vercel:
+It runs at https://haleem.framecasts.com, as its own nginx container on the
+Framecast VPS behind the shared Caddy (see `/srv/apps/README.md` on the
+server). To ship the current folder:
 
 ```bash
-vercel --prod
+./deploy/deploy.sh
 ```
+
+It's plain static files, so any static host works too.

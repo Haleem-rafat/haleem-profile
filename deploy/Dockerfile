@@ -1,0 +1,5 @@
+# The site is static: nginx serves the files copied in by deploy.sh.
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+COPY --chmod=644 nginx.conf /etc/nginx/conf.d/default.conf
+COPY site /usr/share/nginx/html
+EXPOSE 8080
