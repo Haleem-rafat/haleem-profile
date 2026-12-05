@@ -578,17 +578,17 @@
        tokens in both modes.
     ------------------------------------------------------------------ */
     [data-theme="light"] {
-      --bg: #F4EFE4;
-      --bg-2: #EBE4D4;
-      --text: #17150F;
-      --muted: #565246;
-      --dim: #8A8575;
-      --accent: #94702C;
-      --accent-rgb: 148, 112, 44;
-      --line: rgba(23, 21, 15, 0.14);
-      --bg-rgb: 244, 239, 228;
-      --text-rgb: 23, 21, 15;
-      --panel: #FFFCF5;
+      --bg: #F6F3EC;
+      --bg-2: #EFEADF;
+      --text: #15130E;
+      --muted: #4C483F;
+      --dim: #7D786C;
+      --accent: #9A712C;
+      --accent-rgb: 154, 113, 44;
+      --line: rgba(21, 19, 14, 0.11);
+      --bg-rgb: 246, 243, 236;
+      --text-rgb: 21, 19, 14;
+      --panel: #FFFFFF;
       color-scheme: light;
     }
     [data-theme="light"] .hero, [data-theme="light"] .services, [data-theme="light"] .loader {
@@ -598,8 +598,32 @@
       color: var(--text);
     }
     [data-theme="light"] .grain { opacity: 0.025; }
-    [data-theme="light"] .header { background: rgba(var(--bg-rgb), 0.86); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    [data-theme="light"] .flip-back { background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.12), var(--panel) 70%); }
+    [data-theme="light"] .header { background: rgba(var(--bg-rgb), 0.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background 0.4s, border-color 0.4s; }
+    /* Over the dark hero and "What I do" the header goes clear with light text,
+       instead of a cream bar sitting on top of the footage */
+    [data-theme="light"] .header.on-dark {
+      --bg: #070A09; --text: #EFE8D8; --muted: #C9C3B2; --dim: #A8A493; --line: rgba(239, 232, 216, 0.22); --bg-rgb: 7, 10, 9; --accent: #D4AE6A; --accent-rgb: 212, 174, 106;
+      background: linear-gradient(to bottom, rgba(7, 10, 9, 0.7), rgba(7, 10, 9, 0)); border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--text);
+    }
+    /* Paper cards: white panels with a soft drop shadow instead of beige on beige */
+    [data-theme="light"] .project, [data-theme="light"] .company, [data-theme="light"] .project-open, [data-theme="light"] .flip-face {
+      background-color: var(--panel); box-shadow: 0 1px 2px rgba(21, 19, 14, 0.04), 0 18px 40px -24px rgba(21, 19, 14, 0.22);
+    }
+    [data-theme="light"] .project:hover { box-shadow: 0 1px 2px rgba(21, 19, 14, 0.05), 0 28px 60px -28px rgba(var(--accent-rgb), 0.45); }
+    [data-theme="light"] .project-thumb { background: var(--bg-2); }
+    /* Cards with no screenshot: clean paper with a crisp gold outline name */
+    [data-theme="light"] .flip-art {
+      background: radial-gradient(110% 80% at 15% 0%, rgba(var(--accent-rgb), 0.09), transparent 60%),
+                  repeating-linear-gradient(0deg, rgba(var(--text-rgb), 0.045) 0 1px, transparent 1px 22px), var(--panel);
+    }
+    [data-theme="light"] .flip-art .display { -webkit-text-stroke: 1.4px var(--accent); color: rgba(var(--accent-rgb), 0.06); }
+    /* Glows read as smudges on paper: drop the number's, soften the CTA's */
+    [data-theme="light"] .story-num-wrap::before { display: none; }
+    [data-theme="light"] .story-num { -webkit-text-stroke: 1.4px var(--accent); }
+    [data-theme="light"] .cta::before { opacity: 0.45; }
+    [data-theme="light"] .chapter { opacity: 0.38; }
+    [data-theme="light"] .chapter.is-active { opacity: 1; }
+    [data-theme="light"] .flip-back { background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), var(--panel) 60%); }
     [data-theme="light"] .flip-hint, [data-theme="light"] .project-thumb .live { background: rgba(23, 21, 15, 0.78); color: #F4EFE4; }
 
     /* Lite: older or weaker machines skip the effects that cost the most
@@ -1396,6 +1420,16 @@
           .set(s, { opacity: 0 }, z);
       });
       sTl.to({}, { duration: 0.001 }, 1);
+
+      /* Light mode: the header turns clear while it sits over the hero or
+         "What I do" (both dark footage). Pinned sections are measured by
+         their pin spacer so the whole pinned stretch counts. */
+      const headerEl = $('.header'), overDark = {};
+      ['.hero', '.services'].forEach(sel => {
+        const el = $(sel), box = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+        const set = st => { overDark[sel] = st.isActive; headerEl.classList.toggle('on-dark', Object.values(overDark).some(Boolean)); };
+        ScrollTrigger.create({ trigger: box, start: 'top 70px', end: 'bottom 70px', onToggle: set, onRefresh: set });
+      });
 
       /* --------------------------------------------------------------
          Projects: cards swing in from alternating sides, then tilt
