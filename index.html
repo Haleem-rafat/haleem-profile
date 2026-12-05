@@ -4,11 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Haleem Rafat — Senior Front-end Engineer</title>
-  <meta name="description" content="Haleem Rafat, senior front-end engineer from Egypt. React, Next.js and TypeScript. Builder of Framecast, Zaffa and Zabnh." />
+  <meta name="description" content="Haleem Rafat, senior front-end engineer from Egypt. Started as an intern at Spiritude building Zabnh, now leading front end at Axis Pay. React, Next.js, TypeScript. Builder of Framecast, Zaffa and Kleano." />
+  <meta name="author" content="Haleem Rafat" />
+  <meta name="theme-color" content="#070A09" />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Haleem Rafat" />
   <meta property="og:title" content="Haleem Rafat — Senior Front-end Engineer" />
-  <meta property="og:description" content="I build front ends people enjoy using, and ship my own products on the side." />
-  <meta property="og:image" content="images/hero-poster.jpg" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23070A09'/><text x='16' y='23' font-family='Arial Black' font-size='18' text-anchor='middle' fill='%23D4AE6A'>H</text></svg>" />
+  <meta property="og:description" content="From intern to senior front-end engineer. I build front ends people enjoy using, and ship my own products on the side." />
+  <meta property="og:image" content="images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Haleem Rafat in a dark studio with code on screens behind him" />
+  <meta property="profile:first_name" content="Haleem" />
+  <meta property="profile:last_name" content="Rafat" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@RafatHaleem" />
+  <meta name="twitter:title" content="Haleem Rafat — Senior Front-end Engineer" />
+  <meta name="twitter:description" content="From intern to senior front-end engineer. React, Next.js, TypeScript." />
+  <meta name="twitter:image" content="images/og.jpg" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Haleem Rafat",
+    "jobTitle": "Senior Front-end Engineer",
+    "worksFor": { "@type": "Organization", "name": "Axis Pay" },
+    "alumniOf": { "@type": "Organization", "name": "Spiritude" },
+    "nationality": "Egyptian",
+    "knowsAbout": ["React", "Next.js", "TypeScript", "Front-end architecture", "Web performance"],
+    "image": "images/og.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/haleem-rafat-7a3b30216/",
+      "https://github.com/Haleem-rafat",
+      "https://www.youtube.com/@haleemrafat",
+      "https://x.com/RafatHaleem"
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -124,12 +163,8 @@
       background: linear-gradient(to bottom, rgba(7,10,9,0.85), rgba(7,10,9,0));
     }
     .brand { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; }
-    .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      display: grid; place-items: center;
-      border: 1px solid rgba(var(--accent-rgb), 0.5);
-      font-family: var(--display); font-weight: 900; font-size: 18px; letter-spacing: 0; color: var(--accent);
-    }
+    .brand-mark { width: 36px; height: 36px; flex: none; transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
     .nav {
       display: flex; gap: 4px; padding: 5px;
       border: 1px solid var(--line); border-radius: 999px;
@@ -231,6 +266,44 @@
     .chapter h3 { font-size: clamp(36px, 4.4vw, 64px); margin: 14px 0 16px; }
     .chapter p { color: var(--muted); max-width: 560px; }
     .chapter p a { color: var(--text); border-bottom: 1px solid rgba(var(--accent-rgb), 0.5); }
+    .chapter-shot {
+      margin-top: 28px; max-width: 560px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: var(--bg-2); position: relative;
+      transform: perspective(1000px) rotateX(6deg) scale(0.96); transform-origin: 50% 100%;
+      transition: transform 0.9s cubic-bezier(.2,.7,.2,1), border-color 0.6s, box-shadow 0.6s;
+    }
+    .chapter.is-active .chapter-shot { transform: none; border-color: rgba(var(--accent-rgb), 0.35); box-shadow: 0 30px 80px -30px rgba(var(--accent-rgb), 0.25); }
+    .chapter-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+    .chapter-shot figcaption { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); background: rgba(7,10,9,0.75); padding: 6px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+
+    /* Career ladder under the big numeral */
+    .story-num-wrap { flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; }
+    .ladder { list-style: none; display: flex; flex-direction: column-reverse; gap: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
+    .ladder li { display: flex; align-items: center; gap: 12px; transition: color 0.4s; }
+    .ladder li::before { content: ""; width: 18px; height: 1px; background: currentColor; transition: width 0.5s cubic-bezier(.2,.7,.2,1); }
+    .ladder li.done { color: var(--muted); }
+    .ladder li.on { color: var(--accent); }
+    .ladder li.on::before { width: 44px; }
+
+    /* Companies */
+    .company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+    .company { border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 3vw, 40px); background: var(--bg-2); position: relative; overflow: hidden; }
+    .company.is-now { border-color: rgba(var(--accent-rgb), 0.4); }
+    .company.is-now::after { content: "NOW"; position: absolute; top: 24px; right: 24px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em; color: var(--bg); background: var(--accent); padding: 5px 10px; border-radius: 999px; }
+    .company-head { display: flex; align-items: center; gap: 18px; }
+    .company-mark { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 36px; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.45); }
+    .company h3 { font-size: clamp(36px, 3.6vw, 52px); }
+    .company-when { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-top: 6px; }
+    .company-steps { list-style: none; margin: 28px 0 6px; border-left: 1px solid var(--line); }
+    .company-steps li { position: relative; display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0 12px 22px; }
+    .company-steps li::before { content: ""; position: absolute; left: -4px; top: 19px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .company-steps b { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+    .company-steps span { color: var(--muted); font-size: 15px; }
+    .company-link { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--text); border-bottom: 1px solid rgba(var(--accent-rgb), 0.5); }
+    @media (max-width: 900px) {
+      .company-grid { grid-template-columns: 1fr; }
+      .company-steps li { grid-template-columns: 1fr; gap: 2px; }
+    }
 
     /* Hold-to-translate card */
     .think { padding-top: 0; border-top: 0; }
@@ -329,6 +402,24 @@
     .project .arrow { color: var(--accent); transition: transform 0.4s; }
     .project:hover .arrow { transform: translate(4px, -4px); }
 
+    /* Project screenshots: a thumb in each card, and a big preview that follows the cursor */
+    .project-thumb { margin: -28px -28px 22px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #0b100e; }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+    .project:hover .project-thumb img { transform: scale(1.06); }
+    .project-thumb.is-code { display: grid; place-items: center; background:
+        linear-gradient(rgba(var(--accent-rgb), 0.06) 1px, transparent 1px) 0 0 / 100% 22px,
+        radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.18), transparent 60%), #0b100e; }
+    .project-thumb.is-code span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    .project-thumb img[src*="kleano"] { object-fit: contain; background: #f3f5f4; }
+    .cursor-preview {
+      position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+      width: 380px; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(var(--accent-rgb), 0.5); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 60px rgba(var(--accent-rgb), 0.18);
+      opacity: 0; transform: translate(-50%, -50%) scale(0.8);
+    }
+    .cursor-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    @media (hover: none), (max-width: 900px) { .cursor-preview { display: none; } }
+
     /* Final CTA */
     .cta { text-align: center; overflow: hidden; }
     .cta::before { content: ""; position: absolute; left: 50%; top: 55%; width: min(1000px, 140vw); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(var(--accent-rgb), 0.16), transparent 60%); pointer-events: none; }
@@ -369,6 +460,7 @@
       .grain, .marquee-track, .scroll-cue::after { animation: none; }
       .identity { position: static; transform: none; width: auto; margin-top: 24px; }
       .chapter { opacity: 1; }
+      .chapter-shot { transform: none; }
     }
     .reduced .hero { height: auto; min-height: 100svh; }
     .reduced .identity { display: none; }
@@ -448,11 +540,12 @@
   <!-- ============ HEADER ============ -->
   <header class="header">
     <a href="#top" class="brand" aria-label="Haleem Rafat, home">
-      <span class="brand-mark">H</span>
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#070A09" stroke="#D4AE6A" stroke-opacity=".55" stroke-width="2"/><g stroke="#D4AE6A" stroke-width="5" stroke-linecap="square"><path d="M17 16v32M31 16v32M17 32h14"/><path d="M31 16h7.5a8 8 0 0 1 0 16H31M38 32l9 16"/></g></svg>
       <span>Haleem Rafat</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#story">Story</a>
+      <a href="#work">Work</a>
       <a href="#what-i-do">What I do</a>
       <a href="#principles">Principles</a>
       <a href="#projects">Projects</a>
@@ -519,42 +612,90 @@
     <!-- ============ STORY ============ -->
     <section class="section story" id="story">
       <div class="story-left" aria-hidden="true">
-        <div class="story-num-wrap"><div class="story-num display">01</div></div>
+        <div class="story-num-wrap">
+          <div class="story-num display">01</div>
+          <!-- Career ladder: the rung for the active chapter lights up -->
+          <ol class="ladder">
+            <li data-step="intern">Intern</li>
+            <li data-step="junior">Junior</li>
+            <li data-step="mid">Mid-level</li>
+            <li data-step="senior">Senior</li>
+            <li data-step="founder">Builder</li>
+          </ol>
+        </div>
       </div>
       <div class="story-divider" aria-hidden="true"><span class="fill"></span></div>
 
       <div class="story-right">
         <span class="label">My story</span>
-        <h2 class="h2 display reveal-lines">From intern<br />to lead</h2>
+        <h2 class="h2 display reveal-lines">From intern<br />to senior</h2>
 
-        <article class="chapter" data-num="01">
-          <div class="tag">#01 THE SPARK</div>
-          <h3 class="display">Learning by rebuilding</h3>
-          <p>I started the way a lot of us do: rebuilding pages I liked. Starbucks, Microsoft, Netflix with Firebase sign-in, a stack of React and Tailwind sites. Each clone taught me one thing the tutorial didn't.</p>
+        <article class="chapter" data-num="01" data-step="intern">
+          <div class="tag">#01 INTERN · SPIRITUDE · FIRST 3 MONTHS</div>
+          <h3 class="display">Zabnh, my first project</h3>
+          <p>I joined Spiritude as an intern in April 2022. Three months in, my first real project was <a href="https://zabnh.framecasts.com" target="_blank" rel="noopener">Zabnh</a>, a Saudi booking app for chalets, rest houses and camps. I built its landing page in Arabic and English, and learned how a real team ships.</p>
+          <figure class="chapter-shot"><img src="images/work/zabnh-landing.webp" alt="Zabnh landing page" loading="lazy" /><figcaption>Zabnh · landing page</figcaption></figure>
         </article>
 
-        <article class="chapter" data-num="02">
-          <div class="tag">#02 THE INTERNSHIP</div>
-          <h3 class="display">Spiritude, April 2022</h3>
-          <p>I joined Spiritude as an intern. My first real project was <a href="https://zabnh.framecasts.com" target="_blank" rel="noopener">Zabnh</a>, a Saudi booking app for chalets, rest houses and camps. I designed and built its whole admin dashboard on my own: host verification, listings, wallets, chat.</p>
+        <article class="chapter" data-num="02" data-step="junior">
+          <div class="tag">#02 JUNIOR · SPIRITUDE · 2022 – 2023</div>
+          <h3 class="display">The whole Zabnh admin</h3>
+          <p>As a junior front-end engineer I designed and built the Zabnh admin dashboard on my own: host and listing approvals, cities and categories, wallets and settlements, chat with hosts. Then came Fundr, a GCC fundraising platform with a drag-and-drop Kanban and large dynamic forms.</p>
+          <figure class="chapter-shot"><img src="images/work/zabnh-admin.webp" alt="Zabnh admin dashboard overview" loading="lazy" /><figcaption>Zabnh · admin dashboard</figcaption></figure>
         </article>
 
-        <article class="chapter" data-num="03">
-          <div class="tag">#03 THE CRAFT</div>
-          <h3 class="display">Real products, real users</h3>
-          <p>Intern turned front-end engineer. I built <a href="https://getfundr.ai/" target="_blank" rel="noopener">Fundr</a>, a GCC fundraising platform with a drag-and-drop Kanban and huge dynamic forms, and Allatre, a bidding platform with live chat and Stripe. I moved our data fetching to React Query and SWR and added i18n.</p>
+        <article class="chapter" data-num="03" data-step="mid">
+          <div class="tag">#03 MID-LEVEL · SPIRITUDE · 2023 – 2024</div>
+          <h3 class="display">Owning features end to end</h3>
+          <p>In my last year at Spiritude I moved up to mid-level. I built Allatre, a bidding platform with Firebase sign-in, live Socket.IO chat and Stripe payments, moved our data fetching to React Query and SWR to cut re-renders, and added multi-language support with i18next.</p>
+          <figure class="chapter-shot"><img src="images/work/desk-coding.webp" alt="Haleem coding at his desk" loading="lazy" /><figcaption>Heads down</figcaption></figure>
         </article>
 
-        <article class="chapter" data-num="04">
-          <div class="tag">#04 THE LEAD</div>
-          <h3 class="display">Axis Pay, October 2024</h3>
-          <p>Now I lead front-end development at <a href="https://www.axisapp.com/" target="_blank" rel="noopener">Axis Pay</a>. I mentor the team through code reviews, moved the site from Next.js 13 to 15, planned the React 19 upgrade, and added Sanity CMS and Playwright tests.</p>
+        <article class="chapter" data-num="04" data-step="senior">
+          <div class="tag">#04 SENIOR · AXIS PAY · OCT 2024 – NOW</div>
+          <h3 class="display">Leading the front end</h3>
+          <p>At <a href="https://www.axisapp.com/" target="_blank" rel="noopener">Axis Pay</a> I lead front-end development and mentor the team through code reviews. I moved the site from Next.js 13 to 15, planned the React 19 and Ant Design 6 upgrades, and added Sanity CMS and Playwright tests.</p>
+          <figure class="chapter-shot"><img src="images/work/axis.webp" alt="Axis Pay website" loading="lazy" /><figcaption>Axis Pay · website</figcaption></figure>
         </article>
 
-        <article class="chapter" data-num="05">
-          <div class="tag">#05 NOW</div>
+        <article class="chapter" data-num="05" data-step="founder">
+          <div class="tag">#05 NOW · MY OWN PRODUCTS</div>
           <h3 class="display">Building my own</h3>
           <p>After hours I build products end to end: Framecast, an AI video studio for YouTube; Zaffa, digital wedding invitations; and Kleano, a mobile car wash. And I explain tech in Egyptian Arabic on my channel.</p>
+          <figure class="chapter-shot"><img src="images/work/framecast.webp" alt="Framecast home page" loading="lazy" /><figcaption>Framecast</figcaption></figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ WHERE I'VE WORKED ============ -->
+    <section class="section companies" id="work">
+      <span class="label">Where I've worked</span>
+      <h2 class="h2 display reveal-lines">Two companies,<br />four levels</h2>
+      <div class="company-grid">
+        <article class="company">
+          <div class="company-head">
+            <span class="company-mark display">S</span>
+            <div><h3 class="display">Spiritude</h3><p class="company-when">Apr 2022 – Oct 2024 · Egypt</p></div>
+          </div>
+          <ol class="company-steps">
+            <li><b>Intern</b><span>First 3 months · Zabnh landing page</span></li>
+            <li><b>Junior</b><span>Zabnh admin dashboard, Fundr</span></li>
+            <li><b>Mid-level</b><span>Allatre, React Query, i18n</span></li>
+          </ol>
+          <div class="tags"><span>React</span><span>Next.js</span><span>Tailwind</span><span>Formik</span><span>Socket.IO</span><span>Stripe</span></div>
+        </article>
+        <article class="company is-now">
+          <div class="company-head">
+            <span class="company-mark display">A</span>
+            <div><h3 class="display">Axis Pay</h3><p class="company-when">Oct 2024 – now · Senior Front-end Engineer</p></div>
+          </div>
+          <ol class="company-steps">
+            <li><b>Lead</b><span>Front-end development and code reviews</span></li>
+            <li><b>Upgrade</b><span>Next.js 13 → 15, React 19, Ant Design 6</span></li>
+            <li><b>Quality</b><span>Sanity CMS, Playwright, Atomic Design</span></li>
+          </ol>
+          <div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>Ant Design</span><span>Sanity</span><span>Playwright</span></div>
+          <a class="company-link" href="https://www.axisapp.com/" target="_blank" rel="noopener">axisapp.com ↗</a>
         </article>
       </div>
     </section>
@@ -643,37 +784,43 @@
       <h2 class="h2 display reveal-lines">Things I've<br />shipped</h2>
 
       <div class="projects-grid">
-        <a class="project" href="https://zabnh.framecasts.com" target="_blank" rel="noopener">
+        <a class="project" href="https://zabnh.framecasts.com" target="_blank" rel="noopener" data-preview="images/work/zabnh-admin.webp">
+          <div class="project-thumb"><img src="images/work/zabnh-admin.webp" alt="Zabnh admin dashboard" loading="lazy" /></div>
           <div class="meta"><span>2022 · First project</span><span class="arrow">↗</span></div>
           <h3 class="display">Zabnh</h3>
           <p>Landing page and Arabic admin dashboard for a Saudi booking app. Hosts, listings, wallets and chat, with a mock API so the live demo works without a server.</p>
           <div class="tags"><span>React</span><span>Tailwind</span><span>Formik</span><span>RTL</span></div>
         </a>
-        <a class="project" href="https://framecasts.com" target="_blank" rel="noopener">
+        <a class="project" href="https://framecasts.com" target="_blank" rel="noopener" data-preview="images/work/framecast.webp">
+          <div class="project-thumb"><img src="images/work/framecast.webp" alt="Framecast home page" loading="lazy" /></div>
           <div class="meta"><span>2026 · Product</span><span class="arrow">↗</span></div>
           <h3 class="display">Framecast</h3>
           <p>An AI video studio for YouTube: type a topic and it goes through script, narration, footage, render, thumbnail, shorts and upload, with a human approving each step.</p>
           <div class="tags"><span>Next.js</span><span>Prisma</span><span>AI SDK</span><span>FFmpeg</span></div>
         </a>
-        <a class="project" href="https://zaffa-digital-invitation.vercel.app/en" target="_blank" rel="noopener">
+        <a class="project" href="https://zaffa-digital-invitation.vercel.app/en" target="_blank" rel="noopener" data-preview="images/work/zaffa.webp">
+          <div class="project-thumb"><img src="images/work/zaffa.webp" alt="Zaffa home page" loading="lazy" /></div>
           <div class="meta"><span>2026 · Product</span><span class="arrow">↗</span></div>
           <h3 class="display">Zaffa</h3>
           <p>Digital wedding invitations for Egypt. Couples pick a design and guests get one link that opens the invitation on their phone, in Arabic or English.</p>
           <div class="tags"><span>Next.js 16</span><span>React 19</span><span>Tailwind 4</span></div>
         </a>
         <a class="project" href="https://github.com/Haleem-rafat/ai-video-studio" target="_blank" rel="noopener">
+          <div class="project-thumb is-code" aria-hidden="true"><span>topic → script → voice → video</span></div>
           <div class="meta"><span>2026 · Tool</span><span class="arrow">↗</span></div>
           <h3 class="display">AI Video Studio</h3>
           <p>A local studio that turns a topic into a script, voice, visuals and a finished video, with a timeline editor and live preview.</p>
           <div class="tags"><span>TypeScript</span><span>Three.js</span><span>MCP</span></div>
         </a>
-        <a class="project" href="https://github.com/Haleem-rafat/kleano" target="_blank" rel="noopener">
+        <a class="project" href="https://github.com/Haleem-rafat/kleano" target="_blank" rel="noopener" data-preview="images/work/kleano.webp">
+          <div class="project-thumb"><img src="images/work/kleano.webp" alt="Kleano app screen" loading="lazy" /></div>
           <div class="meta"><span>2026 · Platform</span><span class="arrow">↗</span></div>
           <h3 class="display">Kleano</h3>
           <p>Mobile car wash: customers book, a biker comes to the car, and an admin team runs it all. Web apps, dashboard and the Flutter biker app.</p>
           <div class="tags"><span>Next.js</span><span>shadcn/ui</span><span>Flutter</span></div>
         </a>
         <a class="project" href="https://github.com/Haleem-rafat/real-time-trading-dashboard" target="_blank" rel="noopener">
+          <div class="project-thumb is-code" aria-hidden="true"><span>6 tickers · 500ms · socket.io</span></div>
           <div class="meta"><span>2026 · Challenge</span><span class="arrow">↗</span></div>
           <h3 class="display">Trading Dashboard</h3>
           <p>A simulated market feed streaming six tickers every 500ms over Socket.IO to a live chart, with price alerts and Swagger docs.</p>
@@ -693,6 +840,8 @@
       </div>
     </section>
   </main>
+
+  <div class="cursor-preview" aria-hidden="true"><img alt="" /></div>
 
   <footer>
     <span>© <span id="year">2026</span> Haleem Rafat · Egypt</span>
@@ -946,9 +1095,12 @@
          Hero intro: the name tracks in letter by letter from the sides
       -------------------------------------------------------------- */
       const nameRows = $$('.hero-name > span').map(splitLetters);
-      gsap.set('.hero-name, .hero-media, .hero-bottom > *, .hero-counter, .header', { autoAlpha: 0 });
+      // Only the letters are hidden here, never .hero-name itself: the scroll
+      // timeline below owns the name's opacity, and a scrubbed fromTo restores
+      // whatever it first saw when ScrollTrigger refreshes.
+      gsap.set(nameRows.flat(), { opacity: 0 });
+      gsap.set('.hero-media, .hero-bottom > *, .hero-counter, .header', { autoAlpha: 0 });
       function intro() {
-        gsap.set('.hero-name', { autoAlpha: 1 });
         nameRows.forEach((letters, row) => {
           const c = (letters.length - 1) / 2;
           gsap.fromTo(letters,
@@ -979,10 +1131,10 @@
       });
       heroTl
         .to('.hero-counter .fill', { scaleY: 1, duration: 1 }, 0)
-        .to('.scroll-cue', { opacity: 0, duration: 0.04 }, 0)
-        .fromTo('.hero-tagline, .hero-roles', { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.08, immediateRender: false }, 0.04)
+        // The intro fades in the children; the scroll fades out the wrapper
+        .fromTo('.hero-bottom', { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.08, immediateRender: false }, 0.03)
         .fromTo('.hero-name', { opacity: 1, scale: 1, y: 0 }, { opacity: 0.12, scale: 0.92, y: 30, duration: 0.12, ease: 'power1.inOut', immediateRender: false }, 0.08)
-        .to('.hero-name', { opacity: 1, scale: 1, y: 0, duration: 0.08, ease: 'power1.inOut' }, 0.9);
+        .fromTo('.hero-name', { opacity: 0.12, scale: 0.92, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.08, ease: 'power1.inOut', immediateRender: false }, 0.9);
       // Without frames, the still gets a slow push-in instead
       if (!heroSeq) heroTl.fromTo('.hero-poster', { scale: 1 }, { scale: 1.15, duration: 1 }, 0);
 
@@ -1031,6 +1183,7 @@
       });
 
       /* Paragraphs fade up, labels draw their line */
+      $$('.company').forEach((c, i) => gsap.from(c, { y: 50, opacity: 0, duration: 1.2, delay: i * 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.company-grid', start: 'top 85%' } }));
       $$('.chapter p, .principles-list p, .project p, .breakdown, .stat p').forEach(el => {
         gsap.from(el, { y: 20, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
       });
@@ -1046,7 +1199,10 @@
         ScrollTrigger.create({
           trigger: ch, start: 'top 55%', end: 'bottom 45%', toggleClass: 'is-active',
           onToggle(self) {
-            if (!self.isActive || num.textContent === ch.dataset.num) return;
+            if (!self.isActive) return;
+            const steps = $$('.ladder li'), at = steps.findIndex(li => li.dataset.step === ch.dataset.step);
+            steps.forEach((li, i) => { li.classList.toggle('on', i === at); li.classList.toggle('done', i < at); });
+            if (num.textContent === ch.dataset.num) return;
             gsap.timeline()
               .to(num, { yPercent: -15, opacity: 0, rotationX: 40, duration: 0.25, ease: 'power2.in' })
               .add(() => { num.textContent = ch.dataset.num; })
@@ -1102,6 +1258,27 @@
         });
         card.addEventListener('pointerleave', () => { rx(0); ry(0); });
       });
+
+      /* Cursor preview: the project's screenshot floats next to the pointer */
+      if (finePointer) {
+        const pv = $('.cursor-preview'), pvImg = $('img', pv);
+        const px = gsap.quickTo(pv, 'x', { duration: 0.5, ease: 'power3' });
+        const py = gsap.quickTo(pv, 'y', { duration: 0.5, ease: 'power3' });
+        const pr = gsap.quickTo(pv, 'rotation', { duration: 0.8, ease: 'power3' });
+        let lastX = 0;
+        $$('.project[data-preview]').forEach(card => {
+          card.addEventListener('pointerenter', e => {
+            pvImg.src = card.dataset.preview;
+            gsap.set(pv, { x: e.clientX + 200, y: e.clientY });
+            gsap.to(pv, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' });
+          });
+          card.addEventListener('pointermove', e => {
+            const off = e.clientX > innerWidth - 460 ? -220 : 220;   // flip near the right edge
+            px(e.clientX + off); py(e.clientY); pr(clamp((e.clientX - lastX) * 0.4, -8, 8)); lastX = e.clientX;
+          });
+          card.addEventListener('pointerleave', () => gsap.to(pv, { opacity: 0, scale: 0.8, rotation: 0, duration: 0.35, ease: 'power2.in' }));
+        });
+      }
 
       /* Magnetic buttons */
       if (finePointer) $$('.btn').forEach(b => {

@@ -20,14 +20,30 @@ All three libraries load from a CDN. If they fail, or if the visitor has
 | File | Used for |
 | --- | --- |
 | `images/hero-poster.jpg` | First frame of the hero shot, shown while frames load |
-| `images/working.jpg` | Background of the "What I do" section |
-| `frames/hero/*.webp` | Full-bleed studio shot in the hero, played by scroll |
+| `images/working.jpg` | Fallback for "What I do" if the desk frames are off |
+| `images/work/*.webp` | Screens of Zabnh, Axis Pay and my products, used in the story, the cards and the hover preview |
+| `images/og.jpg` | 1200×630 share image for link previews |
+| `images/brand/` | HR monogram (`logo-mark.svg`) and the 180px touch icon |
+| `favicon.svg` | Same monogram, for the browser tab |
+| `frames/hero/*.webp` | Full-bleed studio shot with code screens behind me, played by scroll |
 | `frames/desk/*.webp` | Me coding, behind "What I do", played by scroll |
 
 Both clips are 10s image-to-video shots (Kling v2.6) that start from stills
-made with Nano Banana 2 from my photos: a studio portrait for the hero (slow
-push-in) and a desk scene for What I do. Set `HERO.count` or `DESK.count` in the script to `0` to fall
+made with Nano Banana 2 from my photos: a studio portrait in front of code
+screens for the hero (slow push-in) and a desk scene for What I do. Set `HERO.count` or `DESK.count` in the script to `0` to fall
 back to the still images.
+
+## Logo
+
+An H and an R sharing one stem, in the accent gold on a dark rounded square.
+It's drawn with five strokes, so it stays sharp from the 16px tab icon up.
+
+## Metadata
+
+Title, description, Open Graph and Twitter card tags point at `images/og.jpg`,
+and a JSON-LD `Person` block lists the job, company and profiles. The image
+URLs are relative for now; switch them to absolute once the domain is set,
+since some link-preview crawlers ignore relative ones.
 
 ## Colours
 
