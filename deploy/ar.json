@@ -210,5 +210,13 @@
   "Whole apps, built on my own.": "تطبيقات كاملة، بنيتها بمفردي.",
   "Zabnh landing page and admin dashboard": "صفحة هبوط Zabnh ولوحة التحكم",
   "Ezaha, Allatre": "Ezaha وAllatre",
-  "Fundr, React Query, i18n": "Fundr وReact Query وi18n"
+  "Fundr, React Query, i18n": "Fundr وReact Query وi18n",
+  "Branches placed on a map": "الفروع محددة على الخريطة",
+  "Orders in five stages": "الطلبات في خمس مراحل",
+  "Admin approves new providers": "الإدارة توافق على المزوّدين الجدد",
+  "Providers and the Naqla team each run their side from their own dashboard.": "المزوّدون وفريق Naqla، كلٌّ يدير جانبه من لوحة تحكمه.",
+  "Two dashboards: providers and the admin team.": "لوحتا تحكم: للمزوّدين ولفريق الإدارة.",
+  "Spiritude · Dashboards": "Spiritude · لوحات تحكم",
+  "Provider and admin dashboards for a Saudi container rental app: branches on a map, orders through every stage, and the team approving new providers. Arabic and English.": "لوحتا تحكم للمزوّدين والإدارة لتطبيق سعودي لتأجير الحاويات: الفروع على الخريطة، والطلبات في كل مراحلها، والفريق يوافق على المزوّدين الجدد. بالعربية والإنجليزية.",
+  "Naqla, Ezaha, Allatre": "Naqla وEzaha وAllatre"
 }

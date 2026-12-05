@@ -34,7 +34,7 @@ parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>)',
 body = ''.join(p if i % 2 else swap_text(p, missing) for i, p in enumerate(parts))
 
 # Tech names, product names and the like stay in English on purpose
-KEEP = re.compile(r'^(?:[A-Z0-9][\w.+/#-]*(?:[ .][\w.+/#-]+)*|[a-z0-9.]+(?: [a-z0-9.]+)*|[SAK]|X|axisapp\.com ↗|6 tickers · 500ms · socket\.io|Haleem Rafat|Framecast|Zaffa|Ezaha|Zabnh|ZAP)$')
+KEEP = re.compile(r'^(?:[A-Z0-9][\w.+/#-]*(?:[ .][\w.+/#-]+)*|[a-z0-9.]+(?: [a-z0-9.]+)*|[SAK]|X|axisapp\.com ↗|6 tickers · 500ms · socket\.io|Haleem Rafat|Framecast|Zaffa|Ezaha|Naqla|Zabnh|ZAP)$')
 really_missing = sorted(k for k in missing if not KEEP.match(k))
 
 # 2. the page itself: language, direction, links and asset paths one level up
