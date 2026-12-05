@@ -7,6 +7,7 @@
   <meta name="description" content="Haleem Rafat, senior front-end engineer from Egypt. Started as an intern at Spiritude building Zabnh, now leading front end at Axis Pay. React, Next.js, TypeScript. Builder of Framecast, Zaffa and Kleano." />
   <meta name="author" content="Haleem Rafat" />
   <meta name="theme-color" content="#070A09" />
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
   <meta name="color-scheme" content="dark" />
 
   <meta property="og:type" content="profile" />
@@ -71,6 +72,9 @@
       --accent: #D4AE6A;
       --accent-rgb: 212, 174, 106;
       --line: rgba(239, 232, 216, 0.14);
+      --bg-rgb: 7, 10, 9;
+      --text-rgb: 239, 232, 216;
+      --panel: var(--panel);
 
       --display: "Big Shoulders Display", Impact, sans-serif;
       --body: "Geist", system-ui, sans-serif;
@@ -164,7 +168,7 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
       padding: 18px var(--pad);
-      background: linear-gradient(to bottom, rgba(7,10,9,0.85), rgba(7,10,9,0));
+      background: linear-gradient(to bottom, rgba(var(--bg-rgb),0.85), rgba(var(--bg-rgb),0));
     }
     .brand { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; }
     .brand-mark { width: 36px; height: 36px; flex: none; transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
@@ -179,8 +183,8 @@
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
       transition: color 0.3s, background 0.3s;
     }
-    .nav a:hover { color: var(--text); background: rgba(239,232,216,0.06); }
-    .header .btn { justify-self: end; height: 40px; padding: 0 20px; }
+    .nav a:hover { color: var(--text); background: rgba(var(--text-rgb),0.06); }
+    .header .btn { height: 40px; padding: 0 20px; }
 
     /* ---------- Hero (pinned) ---------- */
     .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
@@ -199,9 +203,9 @@
     .hero-shade {
       position: absolute; inset: 0; pointer-events: none;
       background:
-        linear-gradient(to bottom, rgba(7,10,9,0.7) 0%, transparent 18%),
-        linear-gradient(to top, var(--bg) 2%, rgba(7,10,9,0.85) 16%, rgba(7,10,9,0.2) 42%, transparent 60%),
-        radial-gradient(ellipse 75% 90% at 50% 40%, transparent 45%, rgba(7,10,9,0.75) 100%);
+        linear-gradient(to bottom, rgba(var(--bg-rgb),0.7) 0%, transparent 18%),
+        linear-gradient(to top, var(--bg) 2%, rgba(var(--bg-rgb),0.85) 16%, rgba(var(--bg-rgb),0.2) 42%, transparent 60%),
+        radial-gradient(ellipse 75% 90% at 50% 40%, transparent 45%, rgba(var(--bg-rgb),0.75) 100%);
     }
 
     .hero-foot {
@@ -213,7 +217,7 @@
       font-size: clamp(72px, 15.5vw, 300px); line-height: 0.8;
       color: var(--text);
       white-space: nowrap; user-select: none;
-      text-shadow: 0 10px 60px rgba(7,10,9,0.55);
+      text-shadow: 0 10px 60px rgba(var(--bg-rgb),0.55);
     }
     .hero-name > span:last-child { color: var(--accent); }
     .hero-bottom {
@@ -283,7 +287,7 @@
     .flip-face {
       grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px; overflow: hidden;
       border: 1px solid var(--line); border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      background: #0b100e;
+      background: var(--panel);
     }
     .flip-front { padding: 0; min-height: 280px; }
     .flip:hover .flip-front, .flip:focus-visible .flip-front { border-color: rgba(var(--accent-rgb), 0.55); box-shadow: 0 30px 80px -30px rgba(var(--accent-rgb), 0.3); }
@@ -293,14 +297,14 @@
     .flip:hover .flip-img { transform: scale(1.05); }
     .flip-art { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
       background: radial-gradient(120% 90% at 20% 0%, rgba(var(--accent-rgb), 0.22), transparent 60%),
-                  repeating-linear-gradient(0deg, rgba(239,232,216,0.035) 0 1px, transparent 1px 22px), #0b100e; }
+                  repeating-linear-gradient(0deg, rgba(var(--text-rgb),0.035) 0 1px, transparent 1px 22px), var(--panel); }
     .flip-art .display { font-size: clamp(40px, 4.6vw, 72px); line-height: 0.9; color: transparent; -webkit-text-stroke: 1px var(--accent); }
-    .flip-hint { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(7,10,9,0.78);
+    .flip-hint { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(var(--bg-rgb),0.78);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); }
     .flip-hint i { font-style: normal; display: inline-block; color: var(--accent); transition: transform 0.6s; }
     .flip:hover .flip-hint i { transform: rotate(180deg); }
     .flip-back { transform: rotateY(180deg); justify-content: flex-start; gap: 10px; padding: 22px 24px; border-color: rgba(var(--accent-rgb), 0.45);
-      background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(7,10,9,0.95) 70%); }
+      background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(var(--bg-rgb),0.95) 70%); }
     .flip-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
     .flip-name { font-size: clamp(30px, 2.6vw, 40px); line-height: 0.95; color: var(--text); }
     .flip-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -330,7 +334,7 @@
     }
     .chapter.is-active .chapter-shot { transform: none; border-color: rgba(var(--accent-rgb), 0.35); box-shadow: 0 30px 80px -30px rgba(var(--accent-rgb), 0.25); }
     .chapter-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-    .chapter-shot figcaption { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); background: rgba(7,10,9,0.75); padding: 6px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+    .chapter-shot figcaption { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text); background: rgba(var(--bg-rgb),0.75); padding: 6px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
 
     /* Career ladder under the big numeral */
     .story-num-wrap { flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; }
@@ -371,7 +375,7 @@
     .has-desk .services-bg img { display: none; }
     .services-bg::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, var(--bg) 0%, rgba(7,10,9,0.9) 26%, rgba(7,10,9,0.5) 50%, rgba(7,10,9,0.15) 100%),
+      background: linear-gradient(90deg, var(--bg) 0%, rgba(var(--bg-rgb),0.9) 26%, rgba(var(--bg-rgb),0.5) 50%, rgba(var(--bg-rgb),0.15) 100%),
                   linear-gradient(to top, var(--bg), transparent 30%);
     }
     .services-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad); max-width: 900px; }
@@ -442,7 +446,7 @@
     .project:hover .arrow { transform: translate(4px, -4px); }
 
     /* Project screenshots: a thumb in each card, and a big preview that follows the cursor */
-    .project-thumb { margin: -28px -28px 22px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: #0b100e; }
+    .project-thumb { margin: -28px -28px 22px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--panel); }
     .project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
     .project:hover .project-thumb img { transform: scale(1.06); }
     .project-thumb { position: relative; }
@@ -451,14 +455,14 @@
     .project-thumb .live {
       position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px;
       font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--text); background: rgba(7,10,9,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      color: var(--text); background: rgba(var(--bg-rgb),0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       opacity: 0.85; transition: opacity 0.4s;
     }
     .project-thumb .live::before { content: "\25B6"; margin-right: 6px; color: var(--accent); font-size: 8px; vertical-align: 1px; }
     .project.is-playing .project-thumb .live { opacity: 0; }
     .project-thumb.is-code { display: grid; place-items: center; background:
         linear-gradient(rgba(var(--accent-rgb), 0.06) 1px, transparent 1px) 0 0 / 100% 22px,
-        radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.18), transparent 60%), #0b100e; }
+        radial-gradient(circle at 30% 30%, rgba(var(--accent-rgb), 0.18), transparent 60%), var(--panel); }
     .project-thumb.is-code span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
     .project-thumb img[src*="kleano"] { object-fit: contain; background: #f3f5f4; }
 
@@ -492,7 +496,7 @@
       .story-left, .story-divider { display: none; }
       .principles-list li { grid-template-columns: 1fr; gap: 8px; }
       .projects-grid { grid-template-columns: 1fr; }
-      .services-bg::after { background: linear-gradient(to top, var(--bg) 25%, rgba(7,10,9,0.75) 55%, rgba(7,10,9,0.25)); }
+      .services-bg::after { background: linear-gradient(to top, var(--bg) 25%, rgba(var(--bg-rgb),0.75) 55%, rgba(var(--bg-rgb),0.25)); }
       .services-inner { justify-content: flex-end; padding-bottom: 12svh; }
     }
 
@@ -561,7 +565,52 @@
 
     /* Finale: words rise one by one */
     .cta .w { display: inline-block; }
-  </style>
+  
+    /* ------------------------------------------------------------------
+       Light mode: cream paper and ink, with a deeper gold for contrast.
+       The hero and "What I do" play dark footage, so they keep the dark
+       tokens in both modes.
+    ------------------------------------------------------------------ */
+    [data-theme="light"] {
+      --bg: #F4EFE4;
+      --bg-2: #EBE4D4;
+      --text: #17150F;
+      --muted: #565246;
+      --dim: #8A8575;
+      --accent: #94702C;
+      --accent-rgb: 148, 112, 44;
+      --line: rgba(23, 21, 15, 0.14);
+      --bg-rgb: 244, 239, 228;
+      --text-rgb: 23, 21, 15;
+      --panel: #FFFCF5;
+      color-scheme: light;
+    }
+    [data-theme="light"] .hero, [data-theme="light"] .services, [data-theme="light"] .loader {
+      --bg: #070A09; --bg-2: #0C110F; --text: #EFE8D8; --muted: #A8A493; --dim: #6F6C60;
+      --accent: #D4AE6A; --accent-rgb: 212, 174, 106; --line: rgba(239, 232, 216, 0.14);
+      --bg-rgb: 7, 10, 9; --text-rgb: 239, 232, 216; --panel: #0b100e;
+      color: var(--text);
+    }
+    [data-theme="light"] .grain { opacity: 0.025; }
+    [data-theme="light"] .header { background: rgba(var(--bg-rgb), 0.86); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    [data-theme="light"] .flip-back { background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.12), var(--panel) 70%); }
+    [data-theme="light"] .flip-hint, [data-theme="light"] .project-thumb .live { background: rgba(23, 21, 15, 0.78); color: #F4EFE4; }
+
+    /* Header controls: language and theme */
+    .header-actions { justify-self: end; display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      height: 40px; min-width: 40px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(var(--bg-rgb), 0.4); color: var(--text); cursor: pointer;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color 0.3s, color 0.3s;
+    }
+    .icon-btn:hover { border-color: rgba(var(--accent-rgb), 0.6); color: var(--accent); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn .sun { display: none; }
+    [data-theme="light"] .icon-btn .sun { display: block; }
+    [data-theme="light"] .icon-btn .moon { display: none; }
+    @media (max-width: 900px) { .header-actions .btn { display: none; } }
+</style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -588,7 +637,14 @@
       <a href="#principles">Principles</a>
       <a href="#projects">Projects</a>
     </nav>
-    <a class="btn btn-solid" href="#contact">Let's talk</a>
+    <div class="header-actions">
+      <a class="icon-btn lang-switch" href="ar/" hreflang="ar" lang="ar" aria-label="العربية">ع</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-solid" href="#contact">Let's talk</a>
+    </div>
   </header>
 
   <main id="top">
@@ -991,6 +1047,21 @@
       /* --------------------------------------------------------------
          Reduced motion or libraries missing: static page
       -------------------------------------------------------------- */
+      /* Light / dark toggle, remembered between visits */
+      const themeBtn = $('.theme-toggle'), themeMeta = document.querySelector('meta[name="theme-color"]');
+      const syncTheme = () => {
+        const light = html.getAttribute('data-theme') === 'light';
+        themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+        themeMeta.setAttribute('content', light ? '#F4EFE4' : '#070A09');
+      };
+      themeBtn.addEventListener('click', () => {
+        const light = html.getAttribute('data-theme') !== 'light';
+        if (light) html.setAttribute('data-theme', 'light'); else html.removeAttribute('data-theme');
+        try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+        syncTheme();
+      });
+      syncTheme();
+
       /* Flip cards in the story: click (or Enter/Space) to see the tech and the business side */
       $$('.flip').forEach(f => f.addEventListener('click', () => {
         const on = f.classList.toggle('is-flipped');
