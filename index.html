@@ -28,6 +28,9 @@
   <meta name="twitter:image" content="https://haleem.framecasts.com/images/og.jpg" />
 
   <link rel="canonical" href="https://haleem.framecasts.com/" />
+  <link rel="alternate" hreflang="en" href="https://haleem.framecasts.com/" />
+  <link rel="alternate" hreflang="ar" href="https://haleem.framecasts.com/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://haleem.framecasts.com/" />
   <meta property="og:url" content="https://haleem.framecasts.com/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png" />
@@ -1013,7 +1016,9 @@
           [...node.childNodes].forEach(n => {
             if (n.nodeType === 3) {
               const frag = document.createDocumentFragment();
-              [...n.textContent].forEach(ch => {
+              // Arabic letters join, so they animate per word instead of per letter
+              const parts = document.documentElement.lang === 'ar' ? n.textContent.split(/(\s+)/) : [...n.textContent];
+              parts.forEach(ch => {
                 if (!ch.trim()) { frag.appendChild(document.createTextNode(ch)); return; }
                 const s = document.createElement('span');
                 s.className = 'l'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch;
