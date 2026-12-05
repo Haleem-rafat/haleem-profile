@@ -19,20 +19,15 @@ All three libraries load from a CDN. If they fail, or if the visitor has
 
 | File | Used for |
 | --- | --- |
-| `images/portrait.png` | Hero cut-out, transparent background |
+| `images/hero-poster.jpg` | First frame of the hero shot, shown while frames load |
 | `images/working.jpg` | Background of the "What I do" section |
-| `frames/hero/*.webp` | Me in the hero, cut out, played by scroll |
+| `frames/hero/*.webp` | Full-bleed studio shot in the hero, played by scroll |
 | `frames/desk/*.webp` | Me coding, behind "What I do", played by scroll |
 
-Both clips are 10s image-to-video shots (Kling v2.6). The hero one starts
-from the portrait; the desk one starts from a still made with Nano Banana 2
-from my photos. Hero frames have the background removed per frame and share
-one crop box. Set `HERO.count` or `DESK.count` in the script to `0` to fall
+Both clips are 10s image-to-video shots (Kling v2.6) that start from stills
+made with Nano Banana 2 from my photos: a studio portrait for the hero (slow
+push-in) and a desk scene for What I do. Set `HERO.count` or `DESK.count` in the script to `0` to fall
 back to the still images.
-
-To swap the portrait, export a transparent PNG with the person cropped tight
-and save it over `images/portrait.png`. Any height works; it's scaled to the
-viewport.
 
 ## Colours
 
