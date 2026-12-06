@@ -227,5 +227,12 @@
   "HR and internal work for Saudi hospitals.": "الموارد البشرية والعمل الداخلي للمستشفيات السعودية.",
   "Spiritude · Platform": "Spiritude · منصة",
   "HR and internal work platform for Ministry of Health hospitals in Saudi Arabia: leave and permission approvals, meetings, shifts, memos, tickets and chat, with screens that change with each role. Arabic and English.": "منصة للموارد البشرية والعمل الداخلي لمستشفيات وزارة الصحة في السعودية: موافقات الإجازات والاستئذان، والاجتماعات، والمناوبات، والتعاميم، وتذاكر الدعم، والمحادثات، بشاشات تتغير حسب دور كل مستخدم. بالعربية والإنجليزية.",
-  "Asas, Fundr, React Query, i18n": "Asas وFundr وReact Query وi18n"
+  "Passcode and one-time code sign-in": "تسجيل دخول برمز سري ورمز لمرة واحدة",
+  "Card limits and payment controls": "حدود البطاقات والتحكم في المدفوعات",
+  "Receipts and notes on every payment": "إيصالات وملاحظات على كل عملية دفع",
+  "Owners hand cards to the team and still see and control every payment.": "صاحب الشركة يعطي الفريق بطاقات، ويظل يرى كل عملية دفع ويتحكم فيها.",
+  "Company cards and spend control in Bahrain and the UAE.": "بطاقات الشركات والتحكم في المصروفات في البحرين والإمارات.",
+  "Spiritude · Fintech": "Spiritude · تقنية مالية",
+  "Company cards for small businesses in Bahrain and the UAE: a shared wallet, prepaid Visa cards for the team with limits and controls, and every payment with its receipt and note, live.": "بطاقات للشركات الصغيرة في البحرين والإمارات: محفظة مشتركة، وبطاقات Visa مسبقة الدفع للفريق بحدود وصلاحيات، وكل عملية دفع بإيصالها وملاحظتها لحظة حدوثها.",
+  "Asas, Xpence, Fundr, React Query, i18n": "Asas وXpence وFundr وReact Query وi18n"
 }
