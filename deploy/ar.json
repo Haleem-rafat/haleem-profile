@@ -167,7 +167,6 @@
   "Things I've": "أشياء",
   "shipped": "أطلقتها",
   "Company work": "أعمال الشركات",
-  "Client and product work at Spiritude, Axis Pay and for clients.": "أعمال للعملاء والمنتجات في Spiritude وAxis Pay ولعملاء آخرين.",
   "Spiritude · First project": "Spiritude · أول مشروع",
   "Landing page and Arabic admin dashboard for a Saudi booking app. Hosts, listings, wallets and chat, with a mock API so the live demo works without a server.": "صفحة هبوط ولوحة تحكم عربية لتطبيق حجز سعودي: المضيفون والعقارات والمحافظ والمحادثات، مع API تجريبي ليعمل العرض المباشر دون خادم.",
   "Spiritude · Dashboard": "Spiritude · لوحة تحكم",
@@ -234,5 +233,12 @@
   "Company cards and spend control in Bahrain and the UAE.": "بطاقات الشركات والتحكم في المصروفات في البحرين والإمارات.",
   "Spiritude · Fintech": "Spiritude · تقنية مالية",
   "Company cards for small businesses in Bahrain and the UAE: a shared wallet, prepaid Visa cards for the team with limits and controls, and every payment with its receipt and note, live.": "بطاقات للشركات الصغيرة في البحرين والإمارات: محفظة مشتركة، وبطاقات Visa مسبقة الدفع للفريق بحدود وصلاحيات، وكل عملية دفع بإيصالها وملاحظتها لحظة حدوثها.",
-  "Asas, Xpence, Fundr, React Query, i18n": "Asas وXpence وFundr وReact Query وi18n"
+  "Asas, Xpence, Fundr, React Query, i18n": "Asas وXpence وFundr وReact Query وi18n",
+  "Clinics, doctors and products": "العيادات والأطباء والمنتجات",
+  "Orders and offers": "الطلبات والعروض",
+  "Revenue and stock reports": "تقارير الإيرادات والمخزون",
+  "The team runs supplies for aesthetic clinics and sees sales and stock at a glance.": "الفريق يدير توريد مستلزمات عيادات التجميل ويرى المبيعات والمخزون بنظرة واحدة.",
+  "Supplies platform for aesthetic clinics in the UAE.": "منصة مستلزمات لعيادات التجميل في الإمارات.",
+  "Asas, Xpence, ZAP, Fundr, React Query": "Asas وXpence وZAP وFundr وReact Query",
+  "Client and product work at Spiritude and Axis Pay.": "أعمال للعملاء والمنتجات في Spiritude وAxis Pay."
 }
