@@ -210,7 +210,6 @@
   "Whole apps, built on my own.": "تطبيقات كاملة، بنيتها بمفردي.",
   "Zabnh landing page and admin dashboard": "صفحة هبوط Zabnh ولوحة التحكم",
   "Ezaha, Allatre": "Ezaha وAllatre",
-  "Fundr, React Query, i18n": "Fundr وReact Query وi18n",
   "Branches placed on a map": "الفروع محددة على الخريطة",
   "Orders in five stages": "الطلبات في خمس مراحل",
   "Admin approves new providers": "الإدارة توافق على المزوّدين الجدد",
@@ -220,5 +219,13 @@
   "Provider and admin dashboards for a Saudi container rental app: branches on a map, orders through every stage, and the team approving new providers. Arabic and English.": "لوحتا تحكم للمزوّدين والإدارة لتطبيق سعودي لتأجير الحاويات: الفروع على الخريطة، والطلبات في كل مراحلها، والفريق يوافق على المزوّدين الجدد. بالعربية والإنجليزية.",
   "Naqla, Ezaha, Allatre": "Naqla وEzaha وAllatre",
   "Spiritude · Marketplace": "Spiritude · سوق إلكتروني",
-  "Online auctions for the UAE: list a car, a flat or a camera, bid live against other buyers, chat with the seller and pay by card. Arabic and English.": "مزادات أونلاين في الإمارات: اعرض سيارة أو شقة أو كاميرا، وزايد مباشرةً أمام المشترين، وتحدّث مع البائع وادفع بالبطاقة. بالعربية والإنجليزية."
+  "Online auctions for the UAE: list a car, a flat or a camera, bid live against other buyers, chat with the seller and pay by card. Arabic and English.": "مزادات أونلاين في الإمارات: اعرض سيارة أو شقة أو كاميرا، وزايد مباشرةً أمام المشترين، وتحدّث مع البائع وادفع بالبطاقة. بالعربية والإنجليزية.",
+  "Screens that change with each role": "شاشات تتغير حسب دور كل مستخدم",
+  "Leave and permission approvals": "موافقات الإجازات والاستئذان",
+  "Meetings, shifts, memos and chat": "الاجتماعات والمناوبات والتعاميم والمحادثات",
+  "A hospital runs its HR and internal work from one app instead of paper and calls.": "المستشفى يدير الموارد البشرية والعمل الداخلي من تطبيق واحد بدل الورق والمكالمات.",
+  "HR and internal work for Saudi hospitals.": "الموارد البشرية والعمل الداخلي للمستشفيات السعودية.",
+  "Spiritude · Platform": "Spiritude · منصة",
+  "HR and internal work platform for Ministry of Health hospitals in Saudi Arabia: leave and permission approvals, meetings, shifts, memos, tickets and chat, with screens that change with each role. Arabic and English.": "منصة للموارد البشرية والعمل الداخلي لمستشفيات وزارة الصحة في السعودية: موافقات الإجازات والاستئذان، والاجتماعات، والمناوبات، والتعاميم، وتذاكر الدعم، والمحادثات، بشاشات تتغير حسب دور كل مستخدم. بالعربية والإنجليزية.",
+  "Asas, Fundr, React Query, i18n": "Asas وFundr وReact Query وi18n"
 }
